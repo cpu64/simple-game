@@ -12,6 +12,10 @@ public sealed class ConsoleUI
     private readonly CommandFactory _commandFactory;
     private readonly Stack<Command> _commandHistory = new();
 
+    private readonly List<string> _inputHistory = new();
+    private int _historyIndex = -1;
+    private string _savedInput = "";
+
     public ConsoleUI(CommandFactory commandFactory)
     {
         _commandFactory = commandFactory;
@@ -51,16 +55,35 @@ public sealed class ConsoleUI
                     if (key.Key == ConsoleKey.Enter)
                     {
                         command = _input.ToString();
+
+                        if (!string.IsNullOrWhiteSpace(command))
+                        {
+                            _inputHistory.Add(command);
+                        }
+
                         _input.Clear();
+                        _historyIndex = -1;
+                        _savedInput = "";
+                    }
+                    else if (key.Key == ConsoleKey.UpArrow)
+                    {
+                        NavigateHistory(-1);
+                    }
+                    else if (key.Key == ConsoleKey.DownArrow)
+                    {
+                        NavigateHistory(1);
                     }
                     else if (key.Key == ConsoleKey.Backspace)
                     {
                         if (_input.Length > 0)
                             _input.Length--;
+
+                        _historyIndex = -1;
                     }
                     else if (!char.IsControl(key.KeyChar))
                     {
                         _input.Append(key.KeyChar);
+                        _historyIndex = -1;
                     }
 
                     Redraw();
@@ -78,6 +101,44 @@ public sealed class ConsoleUI
                 Console.CursorVisible = true;
             }
         }
+    }
+
+    private void NavigateHistory(int direction)
+    {
+        if (_inputHistory.Count == 0)
+            return;
+
+        if (direction < 0)
+        {
+            // First navigation: save the current input.
+            if (_historyIndex == -1)
+            {
+                _savedInput = _input.ToString();
+                _historyIndex = _inputHistory.Count;
+            }
+
+            if (_historyIndex > 0)
+                _historyIndex--;
+        }
+        else
+        {
+            if (_historyIndex == -1)
+                return;
+
+            _historyIndex++;
+
+            if (_historyIndex >= _inputHistory.Count)
+            {
+                // Restore the input that existed before navigation.
+                _historyIndex = -1;
+                _input.Clear();
+                _input.Append(_savedInput);
+                return;
+            }
+        }
+
+        _input.Clear();
+        _input.Append(_inputHistory[_historyIndex]);
     }
 
     private void ExecuteCommand(string input)
