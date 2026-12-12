@@ -21,7 +21,8 @@ public sealed class ConsoleUI
     {
         lock (_lock)
         {
-            _messages.Add(message);
+            _messages.AddRange(message.Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.None));
+
             Redraw();
         }
     }
@@ -88,9 +89,9 @@ public sealed class ConsoleUI
             case "help":
                 WriteLine("Available commands:");
                 WriteLine("  help             - Show available commands");
-                WriteLine("  loglevel <level> - Change the minimum log level");
                 WriteLine("  undo             - Undo the last command");
                 WriteLine("  clear            - Clear the console");
+                WriteLine(_commandFactory.GetHelp());
                 return;
 
             case "clear":
@@ -104,8 +105,12 @@ public sealed class ConsoleUI
             case "undo":
                 if (_commandHistory.TryPop(out Command? previousCommand))
                 {
-                    previousCommand.Undo();
-                    WriteLine("Command undone.");
+                    CommandResult res = previousCommand.Undo();
+
+                    WriteLine(res.Message);
+
+                    if (!res.Success)
+                        _commandHistory.Push(previousCommand);
                 }
                 else
                 {
@@ -114,17 +119,28 @@ public sealed class ConsoleUI
                 return;
         }
 
-        Command? newCommand = _commandFactory.Create(command);
+        CommandHandlerResult result = _commandFactory.Create(command);
 
-        if (newCommand == null)
+        if (result.Error != null)
+        {
+            WriteLine(result.Error);
+            return;
+        }
+
+        if (result.Command == null)
         {
             WriteLine($"Unknown command: {command}");
             return;
         }
 
-        newCommand.Execute();
-        _commandHistory.Push(newCommand);
-        WriteLine($"Executed: {command}");
+        CommandResult executionResult = result.Command.Execute();
+
+        WriteLine(executionResult.Message);
+
+        if (executionResult.Success)
+        {
+            _commandHistory.Push(result.Command);
+        }
     }
 
     private void Redraw()

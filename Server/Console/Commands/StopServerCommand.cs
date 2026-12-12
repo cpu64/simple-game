@@ -9,13 +9,14 @@ public sealed class StopServerCommand : Command
         _requestStop = requestStop;
     }
 
-    public override void Execute()
+    public override CommandResult Execute()
     {
         _requestStop();
+        return CommandResult.Ok("Server stopping.");
     }
 
-    public override void Undo()
+    public override CommandResult Undo()
     {
-        // Stopping a server cannot be undone.
+        return CommandResult.Fail("Stopping a server cannot be undone.");
     }
 }

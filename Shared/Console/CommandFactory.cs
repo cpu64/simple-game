@@ -1,0 +1,31 @@
+using System;
+using System.Linq;
+
+public abstract class CommandFactory
+{
+    private readonly CommandHandler _firstHandler;
+
+    protected CommandFactory(CommandHandler firstHandler)
+    {
+        _firstHandler = firstHandler;
+    }
+
+    protected static CommandHandler CreateSharedHandlers()
+    {
+        CommandHandler shared = new SetLogLevelCommandHandler();
+
+        shared.SetNext(new SetLogCategoryCommandHandler());
+
+        return shared;
+    }
+
+    public CommandHandlerResult Create(string input)
+    {
+        return _firstHandler.Handle(input);
+    }
+
+    public string GetHelp()
+    {
+        return string.Join(Environment.NewLine, _firstHandler.GetHandlers().Select(handler => $"  {handler.CommandName, -16} - {handler.Description}"));
+    }
+}

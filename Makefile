@@ -1,4 +1,4 @@
-.PHONY: all client server run-client run-server  clean
+.PHONY: all client server run-client run-server format clean
 
 all: client server
 
@@ -13,6 +13,9 @@ run-client:
 
 run-server:
 	dotnet run --project Server/Server.csproj -- $(ARGS)
+
+format:
+	csharpier format .
 
 clean:
 	dotnet clean Client/Client.csproj
