@@ -11,6 +11,8 @@ public class Slime : Mob, IBinarySerializable, ICollidable, IDamaging, IGravityA
 
     public long JumpTimer { get; set; }
 
+    public ISlimeState CurrentState { get; set; }
+
     public Vector2 CollisionSize { get; set; }
 
     public int Damage { get; set; }
@@ -33,11 +35,13 @@ public class Slime : Mob, IBinarySerializable, ICollidable, IDamaging, IGravityA
         int health = 100,
         Vector2 hitBox = new Vector2(),
         long invincibleUntil = 0,
-        Vector2 velocity = new Vector2()
+        Vector2 velocity = new Vector2(),
+        ISlimeState? currentState = null
     )
         : base(id, position, rotation, maxHealth, health, hitBox, invincibleUntil, velocity)
     {
         JumpTimer = jumpTimer;
+        CurrentState = currentState ?? new SlimeIdleState();
 
         CollisionSize = collisionSize;
 
@@ -46,6 +50,7 @@ public class Slime : Mob, IBinarySerializable, ICollidable, IDamaging, IGravityA
         KnockBackMultiplier = knockBackMultiplier;
 
         GravitationalAcceleration = gravitationalAcceleration;
+
         MovementStrategy = new SlimeJumpStrategy();
     }
 
@@ -61,7 +66,7 @@ public class Slime : Mob, IBinarySerializable, ICollidable, IDamaging, IGravityA
 
     public override string ToString()
     {
-        return $"{base.ToString()}, JumpTimer={JumpTimer}, CollisionSize={CollisionSize}, Damage={Damage}, DamageBox={DamageBox}, KnockBackMultiplier={KnockBackMultiplier:F2}, GravitationalAcceleration={GravitationalAcceleration:F2}";
+        return $"{base.ToString()}, JumpTimer={JumpTimer}, CurrentState={CurrentState.GetType().Name}, CollisionSize={CollisionSize}, Damage={Damage}, DamageBox={DamageBox}, KnockBackMultiplier={KnockBackMultiplier:F2}, GravitationalAcceleration={GravitationalAcceleration:F2}";
     }
 
     public void Serialize(BinaryStreamHandler writer)
@@ -70,6 +75,7 @@ public class Slime : Mob, IBinarySerializable, ICollidable, IDamaging, IGravityA
         writer.Write(Position);
 
         writer.Write(JumpTimer);
+        writer.WriteTagged((IBinarySerializable)CurrentState);
 
         writer.Write(CollisionSize);
 
@@ -95,6 +101,7 @@ public class Slime : Mob, IBinarySerializable, ICollidable, IDamaging, IGravityA
         var position = reader.Read<Vector2>();
 
         var jumpTimer = reader.Read<long>();
+        var currentState = (ISlimeState)reader.ReadTagged();
 
         var collisionSize = reader.Read<Vector2>();
 
@@ -127,7 +134,8 @@ public class Slime : Mob, IBinarySerializable, ICollidable, IDamaging, IGravityA
             health,
             hitBox,
             invincibleUntil,
-            velocity
+            velocity,
+            currentState
         );
     }
 }
