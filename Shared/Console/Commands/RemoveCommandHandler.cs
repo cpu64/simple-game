@@ -18,11 +18,21 @@ public sealed class RemoveCommandHandler : CommandHandler
         string[] parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
         if (parts.Length == 0 || !parts[0].Equals(CommandName, StringComparison.OrdinalIgnoreCase))
+        {
             return CommandHandlerResult.NotHandled();
+        }
 
-        // Temporary filter until argument parsing is implemented.
-        EntityFilter filter = EntityFilter.ByType<Bat>();
+        string expression = string.Join(" ", parts.Skip(1));
 
-        return CommandHandlerResult.Success(new RemoveCommand(_mediator, filter));
+        try
+        {
+            EntityFilter filter = EntityFilterInterpreter.Parse(expression);
+
+            return CommandHandlerResult.Success(new RemoveCommand(_mediator, filter));
+        }
+        catch (FormatException exception)
+        {
+            return CommandHandlerResult.Fail(exception.Message);
+        }
     }
 }

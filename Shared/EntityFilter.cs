@@ -19,6 +19,14 @@ public sealed class EntityFilter
         return new EntityFilter(entity => entity.Id == id);
     }
 
+    public static EntityFilter ByType(Type type)
+    {
+        if (!typeof(Entity).IsAssignableFrom(type))
+            throw new ArgumentException("Type must derive from Entity.");
+
+        return new EntityFilter(entity => type.IsInstanceOfType(entity));
+    }
+
     public static EntityFilter ByType<T>()
         where T : Entity
     {
