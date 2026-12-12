@@ -14,13 +14,13 @@ class RenderRectangle : RenderEntity
         this.color = color;
     }
 
-    public override void Render(float alpha)
+    public override void Render(float alpha, SpriteFlyweight sprites)
     {
         if (size.X <= 0 || size.Y <= 0)
             return;
 
         var position = InterpolatedPosition(alpha);
-        Vector2 topLeft = position * 20 - size * 0.5f;
+        Vector2 topLeft = position * GameConstants.PixelsPerUnit - size * 0.5f;
 
         Raylib.DrawRectangle((int)Math.Round(topLeft.X), (int)Math.Round(topLeft.Y), (int)Math.Round(size.X), (int)Math.Round(size.Y), color);
     }

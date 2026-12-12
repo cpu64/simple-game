@@ -8,13 +8,13 @@ using Raylib_cs;
 
 public static class GameWindow
 {
-    private const float PixelsPerUnit = 20.0f;
-
     public static WidgetContainer hudRoot = null;
 
     public static void Run(LocalServer server, SharedInputState input, RenderWorldUpdater renderWorldUpdater, Guid playerId)
     {
         Raylib.InitWindow(800, 600, "Terraria Prototype");
+
+        var sprites = new SpriteFlyweight();
 
         Raylib.SetTargetFPS(GameConstants.TargetFrameRate);
 
@@ -87,12 +87,10 @@ public static class GameWindow
                     bool isDay = (world.Tick % GameConstants.FullDayNightCycleTicks) < GameConstants.DayNightDurationTicks;
                     Raylib.ClearBackground(isDay ? new Color(45, 55, 70, 255) : new Color(15, 15, 25, 255));
 
-                    RenderWorld(world);
+                    RenderBlocks(world);
 
-                    foreach (RenderEntity entity in world.Entities.Values)
-                    {
-                        entity.Render(world.Alpha);
-                    }
+                    RenderEntities(world, sprites);
+
                     float alphaStep = 1.0f / (GameConstants.TargetFrameRate / GameConstants.SimulationTickRate);
                     world.Alpha += alphaStep;
 
@@ -104,21 +102,30 @@ public static class GameWindow
         }
         finally
         {
+            sprites.Dispose();
             spriteRenderer.Dispose();
             server.Stop();
             Raylib.CloseWindow();
         }
     }
 
-    private static void RenderWorld(RenderWorld world)
+    private static void RenderEntities(RenderWorld world, SpriteFlyweight sprites)
+    {
+        foreach (RenderEntity entity in world.Entities.Values)
+        {
+            entity.Render(world.Alpha, sprites);
+        }
+    }
+
+    private static void RenderBlocks(RenderWorld world)
     {
         foreach (Block block in world.Blocks)
         {
             Raylib.DrawRectangle(
-                (int)Math.Round(block.Position.X * PixelsPerUnit),
-                (int)Math.Round(block.Position.Y * PixelsPerUnit),
-                (int)Math.Round(PixelsPerUnit),
-                (int)Math.Round(PixelsPerUnit),
+                (int)Math.Round(block.Position.X * GameConstants.PixelsPerUnit),
+                (int)Math.Round(block.Position.Y * GameConstants.PixelsPerUnit),
+                (int)Math.Round(GameConstants.PixelsPerUnit),
+                (int)Math.Round(GameConstants.PixelsPerUnit),
                 Color.Green
             );
         }
@@ -141,7 +148,7 @@ public static class GameWindow
             keys |= KeyState.MouseLeft;
 
         Vector2 mouseScreen = Raylib.GetMousePosition();
-        Vector2 pointer = mouseScreen / PixelsPerUnit;
+        Vector2 pointer = mouseScreen / GameConstants.PixelsPerUnit;
 
         input.Write(keys, pointer);
     }

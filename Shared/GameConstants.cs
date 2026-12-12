@@ -8,6 +8,7 @@ public static class GameConstants
     public const int InterpolationBufferTicks = 5;
     public const int InterpolationDelayTicks = InterpolationBufferTicks + SnapshotIntervalTicks;
     public const int InterpolationBufferSize = 2 + (InterpolationDelayTicks - 1) / SnapshotIntervalTicks;
+    public const float PixelsPerUnit = 20.0f;
 
     // Simulation
     public const int SimulationTickRate = 60;

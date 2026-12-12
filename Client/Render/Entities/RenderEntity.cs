@@ -13,5 +13,5 @@ public abstract class RenderEntity
 
     protected Vector2 InterpolatedPosition(float alpha) => Vector2.Lerp(PreviousPosition, CurrentPosition, alpha);
 
-    public abstract void Render(float alpha);
+    public abstract void Render(float alpha, SpriteFlyweight sprites);
 }
