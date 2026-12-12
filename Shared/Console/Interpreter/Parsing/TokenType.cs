@@ -10,5 +10,5 @@ public enum TokenType
     LeftParenthesis,
     RightParenthesis,
 
-    EndOfInput
+    EndOfInput,
 }

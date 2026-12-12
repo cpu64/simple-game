@@ -21,6 +21,11 @@ public class Bat : Mob, IBinarySerializable, ICollidable
         MovementStrategy = new PassiveAerialStrategy();
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override Bat Copy()
     {
         return (Bat)DeepCopy();

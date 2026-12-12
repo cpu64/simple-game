@@ -19,6 +19,11 @@ public class PiercingBullet : Bullet, IBinarySerializable, ILifespan
         TicksLeft = ticksLeft;
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override PiercingBullet Copy()
     {
         return (PiercingBullet)MemberwiseClone();

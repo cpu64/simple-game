@@ -31,6 +31,11 @@ public class Harpy : Mob, IBinarySerializable, ICollidable, IDamaging
         MovementStrategy = new PassiveAerialStrategy();
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override Harpy Copy()
     {
         return (Harpy)DeepCopy();

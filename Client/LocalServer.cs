@@ -335,4 +335,15 @@ public class LocalServer
             return CommandResult.Ok($"Removed {removed} entities.");
         }
     }
+
+    public List<Entity> GetEntities(EntityFilter filter)
+    {
+        if (filter == null)
+            throw new ArgumentNullException(nameof(filter));
+
+        lock (worldLock)
+        {
+            return world.Entities.Where(filter.Matches).Select(entity => entity.Copy()).ToList();
+        }
+    }
 }

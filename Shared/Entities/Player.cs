@@ -63,6 +63,11 @@ public class Player : Entity, IBinarySerializable, ICollidable, IDamaging, IFaci
         Velocity = velocity;
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override Player Copy()
     {
         return (Player)MemberwiseClone();

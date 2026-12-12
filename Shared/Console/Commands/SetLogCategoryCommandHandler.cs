@@ -2,7 +2,7 @@ using System;
 
 public sealed class SetLogCategoryCommandHandler : CommandHandler
 {
-    public override string CommandName => "setlogcategory";
+    public override string CommandName => "set-log-category";
 
     public override string Description => $"Changes enabled log categories. Values: {string.Join(", ", Enum.GetNames<LogCategory>())}. Combine using commas.";
 
@@ -17,7 +17,7 @@ public sealed class SetLogCategoryCommandHandler : CommandHandler
 
         if (parts.Length != 2)
         {
-            return CommandHandlerResult.Fail("Usage: setlogcategory <category1,category2>");
+            return CommandHandlerResult.Fail($"Usage: {CommandName} <category1,category2>");
         }
 
         string[] categories = parts[1].Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);

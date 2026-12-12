@@ -78,13 +78,7 @@ public sealed class Lexer
         {
             char current = _input[_position];
 
-            if (char.IsWhiteSpace(current) ||
-                current == '=' ||
-                current == '&' ||
-                current == '|' ||
-                current == '!' ||
-                current == '(' ||
-                current == ')')
+            if (char.IsWhiteSpace(current) || current == '=' || current == '&' || current == '|' || current == '!' || current == '(' || current == ')')
             {
                 break;
             }
@@ -94,9 +88,7 @@ public sealed class Lexer
 
         if (start == _position)
         {
-            throw new FormatException(
-                $"Unexpected character '{_input[_position]}' at position {_position}."
-            );
+            throw new FormatException($"Unexpected character '{_input[_position]}' at position {_position}.");
         }
 
         string value = _input.Substring(start, _position - start);

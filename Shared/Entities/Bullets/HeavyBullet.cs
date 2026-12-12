@@ -25,6 +25,11 @@ public class HeavyBullet : Bullet, IBinarySerializable, ICollidable, IGravityAff
         TicksLeft = ticksLeft;
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override HeavyBullet Copy()
     {
         return (HeavyBullet)MemberwiseClone();

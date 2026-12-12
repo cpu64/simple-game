@@ -22,6 +22,11 @@ public class SimpleBullet : Bullet, IBinarySerializable, ICollidable, ILifespan
         TicksLeft = ticksLeft;
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override SimpleBullet Copy()
     {
         return (SimpleBullet)MemberwiseClone();

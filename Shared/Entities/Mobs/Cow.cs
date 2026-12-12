@@ -25,6 +25,11 @@ public class Cow : Mob, IBinarySerializable, ICollidable, IGravityAffected
         MovementStrategy = new PassiveGroundStrategy();
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override Cow Copy()
     {
         return (Cow)DeepCopy();

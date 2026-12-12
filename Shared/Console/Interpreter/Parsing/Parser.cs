@@ -85,11 +85,7 @@ public sealed class Parser
                 return new TypeExpression(ResolveEntityType(value));
 
             case "id":
-                if (!uint.TryParse(
-                    value.Value,
-                    NumberStyles.None,
-                    CultureInfo.InvariantCulture,
-                    out uint id))
+                if (!uint.TryParse(value.Value, NumberStyles.None, CultureInfo.InvariantCulture, out uint id))
                 {
                     throw Error(value, $"'{value.Value}' is not a valid entity ID.");
                 }
@@ -104,15 +100,16 @@ public sealed class Parser
     private Type ResolveEntityType(Token token)
     {
         Type[] matches = typeof(Entity)
-        .Assembly
-        .GetTypes()
-        .Where(type =>
-        type != typeof(Entity) &&
-        typeof(Entity).IsAssignableFrom(type) &&
-        (type.Name.Equals(token.Value, StringComparison.OrdinalIgnoreCase) ||
-        (type.FullName != null &&
-        type.FullName.Equals(token.Value, StringComparison.OrdinalIgnoreCase))))
-        .ToArray();
+            .Assembly.GetTypes()
+            .Where(type =>
+                type != typeof(Entity)
+                && typeof(Entity).IsAssignableFrom(type)
+                && (
+                    type.Name.Equals(token.Value, StringComparison.OrdinalIgnoreCase)
+                    || (type.FullName != null && type.FullName.Equals(token.Value, StringComparison.OrdinalIgnoreCase))
+                )
+            )
+            .ToArray();
 
         if (matches.Length == 0)
         {
@@ -140,10 +137,7 @@ public sealed class Parser
     {
         if (Current.Type != type)
         {
-            throw Error(
-                Current,
-                $"Expected {type}, but found {Current.Type}."
-            );
+            throw Error(Current, $"Expected {type}, but found {Current.Type}.");
         }
 
         return _tokens[_position++];
@@ -153,8 +147,6 @@ public sealed class Parser
 
     private static FormatException Error(Token token, string message)
     {
-        return new FormatException(
-            $"{message} Position: {token.Position}."
-        );
+        return new FormatException($"{message} Position: {token.Position}.");
     }
 }

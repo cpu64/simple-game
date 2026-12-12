@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 public sealed class ClientMediator : IGameMediator
 {
     private readonly LocalServer _localServer;
@@ -15,5 +17,10 @@ public sealed class ClientMediator : IGameMediator
         }
 
         return _localServer.RemoveEntities(filter);
+    }
+
+    public IReadOnlyList<Entity> GetEntities(EntityFilter filter)
+    {
+        return _localServer.GetEntities(filter);
     }
 }

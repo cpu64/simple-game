@@ -2,7 +2,7 @@ using System;
 
 public sealed class SetLogLevelCommandHandler : CommandHandler
 {
-    public override string CommandName => "setloglevel";
+    public override string CommandName => "set-log-level";
 
     public override string Description => $"Changes minimum log level. Values: {string.Join(", ", Enum.GetNames<LogLevel>())}.";
 
@@ -17,7 +17,7 @@ public sealed class SetLogLevelCommandHandler : CommandHandler
 
         if (parts.Length != 2)
         {
-            return CommandHandlerResult.Fail("Usage: setloglevel <level>");
+            return CommandHandlerResult.Fail($"Usage: {CommandName} <level>");
         }
 
         if (!Enum.TryParse(parts[1], true, out LogLevel level) || !Enum.IsDefined(typeof(LogLevel), level))

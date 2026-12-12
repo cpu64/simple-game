@@ -11,6 +11,8 @@ public abstract class Entity
         Position = position;
     }
 
+    public abstract void Accept(IEntityVisitor visitor);
+
     public virtual Entity Copy()
     {
         return (Entity)MemberwiseClone();

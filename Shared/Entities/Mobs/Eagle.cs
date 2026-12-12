@@ -21,6 +21,11 @@ public class Eagle : Mob, IBinarySerializable, ICollidable
         MovementStrategy = new PassiveAerialStrategy();
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override Eagle Copy()
     {
         return (Eagle)DeepCopy();

@@ -35,6 +35,11 @@ public class Spider : Mob, IBinarySerializable, ICollidable, IDamaging, IGravity
         MovementStrategy = new PassiveGroundStrategy();
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override Spider Copy()
     {
         return (Spider)DeepCopy();

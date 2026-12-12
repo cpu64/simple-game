@@ -49,6 +49,11 @@ public class Slime : Mob, IBinarySerializable, ICollidable, IDamaging, IGravityA
         MovementStrategy = new SlimeJumpStrategy();
     }
 
+    public override void Accept(IEntityVisitor visitor)
+    {
+        visitor.Visit(this);
+    }
+
     public override Slime Copy()
     {
         return (Slime)DeepCopy();
