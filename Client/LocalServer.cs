@@ -343,7 +343,17 @@ public class LocalServer
 
         lock (worldLock)
         {
-            return world.Entities.Where(filter.Matches).Select(entity => entity.Copy()).ToList();
+            List<Entity> entities = new List<Entity>();
+
+            using (IEnumerator<Entity> iterator = world.GetIterator(filter))
+            {
+                while (iterator.MoveNext())
+                {
+                    entities.Add(iterator.Current.Copy());
+                }
+            }
+
+            return entities;
         }
     }
 }

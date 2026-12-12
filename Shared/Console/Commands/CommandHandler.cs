@@ -1,8 +1,11 @@
+using System.Collections;
 using System.Collections.Generic;
 
-public abstract class CommandHandler
+public abstract class CommandHandler : IEnumerable<CommandHandler>
 {
     protected CommandHandler? Next;
+
+    internal CommandHandler? NextHandler => Next;
 
     public abstract string CommandName { get; }
     public abstract string Description { get; }
@@ -25,14 +28,13 @@ public abstract class CommandHandler
 
     protected abstract CommandHandlerResult TryHandle(string input);
 
-    public IEnumerable<CommandHandler> GetHandlers()
+    public IEnumerator<CommandHandler> GetEnumerator()
     {
-        yield return this;
+        return new CommandHandlerIterator(this);
+    }
 
-        if (Next != null)
-        {
-            foreach (CommandHandler handler in Next.GetHandlers())
-                yield return handler;
-        }
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
     }
 }

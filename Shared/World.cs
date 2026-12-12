@@ -14,6 +14,14 @@ public class World : IBinarySerializable
     public IEnumerable<T> Get<T>()
         where T : Entity => Entities.OfType<T>();
 
+    public IEnumerator<Entity> GetIterator(EntityFilter filter)
+    {
+        if (filter == null)
+            throw new ArgumentNullException(nameof(filter));
+
+        return new EntityIterator(Entities, filter);
+    }
+
     public int RemoveEntities(EntityFilter filter) => Entities.RemoveAll(filter.Matches);
 
     public World()

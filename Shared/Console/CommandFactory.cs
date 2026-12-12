@@ -26,6 +26,6 @@ public abstract class CommandFactory
 
     public string GetHelp()
     {
-        return string.Join(Environment.NewLine, _firstHandler.GetHandlers().Select(handler => $"  {handler.CommandName, -16} - {handler.Description}"));
+        return string.Join(Environment.NewLine, _firstHandler.Select(handler => $"  {handler.CommandName, -16} - {handler.Description}"));
     }
 }
