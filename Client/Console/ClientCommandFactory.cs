@@ -5,6 +5,10 @@ public sealed class ClientCommandFactory : CommandFactory
 
     private static CommandHandler CreateHandlers(IGameMediator mediator)
     {
-        return CreateSharedHandlers(mediator);
+        CommandHandler client = new ShowHUDCommandHandler(mediator);
+
+        client.SetNext(new HideHUDCommandHandler(mediator)).SetNext(CreateSharedHandlers(mediator));
+
+        return client;
     }
 }

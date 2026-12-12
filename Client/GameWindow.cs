@@ -10,6 +10,8 @@ public static class GameWindow
 {
     private const float PixelsPerUnit = 20.0f;
 
+    public static WidgetContainer hudRoot = null;
+
     public static void Run(LocalServer server, SharedInputState input, RenderWorldUpdater renderWorldUpdater, Guid playerId)
     {
         Raylib.InitWindow(800, 600, "Terraria Prototype");
@@ -41,7 +43,7 @@ public static class GameWindow
         hotbar.AddSlot("Ropes", "Ropes");
         hotbar.AddSlot("Gem", "Gem");
 
-        var hudRoot = new WidgetContainer(new Rectangle(0, 0, 800, 600), currentRenderer); // Client
+        hudRoot = new WidgetContainer(new Rectangle(0, 0, 800, 600), currentRenderer); // Client
         hudRoot.Add(statusPanel);
         hudRoot.Add(hotbar);
 

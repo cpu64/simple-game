@@ -23,4 +23,18 @@ public sealed class ClientMediator : IGameMediator
     {
         return _localServer.GetEntities(filter);
     }
+
+    public Result<bool, string> ShowHUD()
+    {
+        Result<bool, string> result = Result<bool, string>.Ok(GameWindow.hudRoot.IsVisible);
+        GameWindow.hudRoot.IsVisible = true;
+        return result;
+    }
+
+    public Result<bool, string> HideHUD()
+    {
+        Result<bool, string> result = Result<bool, string>.Ok(GameWindow.hudRoot.IsVisible);
+        GameWindow.hudRoot.IsVisible = false;
+        return result;
+    }
 }

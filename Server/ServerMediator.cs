@@ -18,4 +18,14 @@ public sealed class ServerMediator : IGameMediator
     {
         return _server.GetEntities(filter);
     }
+
+    public Result<bool, string> ShowHUD()
+    {
+        return Result<bool, string>.Fail("Toggling HUD is not supported on a remote server.");
+    }
+
+    public Result<bool, string> HideHUD()
+    {
+        return Result<bool, string>.Fail("Toggling HUD is not supported on a remote server.");
+    }
 }
