@@ -6,12 +6,7 @@ public static class RemoteServerMain
 {
     public static void Main(string[] args)
     {
-        using var stopRequested = new ManualResetEventSlim(false);
-        var console = new ConsoleUI(new ServerCommandFactory(() => stopRequested.Set()));
-        Thread consoleThread = new Thread(console.Run) { IsBackground = true };
-        consoleThread.Start();
-
-        Logger.Instance.Attach(new ConsoleUISinkAdapter(console));
+        Logger.Instance.MinimumLevel = LogLevel.Trace;
 
         string? logArg = args.FirstOrDefault(a => a.StartsWith("--log=", StringComparison.OrdinalIgnoreCase))?[6..];
         if (logArg != null)
@@ -27,9 +22,6 @@ public static class RemoteServerMain
                 Logger.Instance.Attach(new DebugSink());
         }
 
-        Logger.Instance.MinimumLevel = LogLevel.Trace;
-        console.WriteLine("Logger Minimum Level: Trace");
-
         int port = 1234;
 
         foreach (string arg in args)
@@ -39,7 +31,8 @@ public static class RemoteServerMain
 
             if (!int.TryParse(arg, out port) || port < 1 || port > 65535)
             {
-                console.WriteLine("Invalid port: " + arg);
+                Logger.Instance.Fatal("Invalid port: " + arg);
+                Console.WriteLine("Invalid port: " + arg);
                 return;
             }
             break;
@@ -47,19 +40,31 @@ public static class RemoteServerMain
 
         RemoteServer server = new RemoteServer("world.json");
 
+        IGameMediator mediator = new ServerMediator(server);
+
+        using var stopRequested = new ManualResetEventSlim(false);
+
+        var console = new ConsoleUI(new ServerCommandFactory(mediator, () => stopRequested.Set()));
+        Logger.Instance.Attach(new ConsoleUISinkAdapter(console));
+
+        Thread consoleThread = new Thread(console.Run) { IsBackground = true };
+        consoleThread.Start();
+
+        Logger.Instance.Info("Logger Minimum Level: Trace");
+
         try
         {
             server.Start(port);
 
-            console.WriteLine($"Server started on port {port}.");
-            console.WriteLine("Type 'stop' to shut down the server.");
+            Logger.Instance.Info($"Server started on port {port}.");
+            Logger.Instance.Info("Type 'stop' to shut down the server.");
 
             stopRequested.Wait();
 
-            console.WriteLine("Stopping server...");
+            Logger.Instance.Info("Stopping server...");
             server.Stop();
 
-            console.WriteLine("Server stopped.");
+            Logger.Instance.Info("Server stopped.");
         }
         finally
         {

@@ -34,6 +34,8 @@ public class LocalServer
     private Thread simulationThread;
     private volatile bool running;
 
+    public bool RemotePlay => remoteServer != null;
+
     public LocalServer(SharedInputState input, RenderWorldUpdater renderWorldUpdater, Guid playerId, string worldPath)
     {
         this.input = input;
@@ -314,5 +316,23 @@ public class LocalServer
         }
 
         remoteSnapshots.Add(new RemotePlayerSnapshot(authoritativeWorld, playerId));
+    }
+
+    public CommandResult RemoveEntities(EntityFilter filter)
+    {
+        if (RemotePlay)
+        {
+            return CommandResult.Fail("Cannot remove entities from a remotely hosted world.");
+        }
+
+        if (filter == null)
+            return CommandResult.Fail("Entity filter cannot be null.");
+
+        lock (worldLock)
+        {
+            int removed = world.RemoveEntities(filter);
+
+            return CommandResult.Ok($"Removed {removed} entities.");
+        }
     }
 }

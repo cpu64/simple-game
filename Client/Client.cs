@@ -3,18 +3,13 @@ namespace Client;
 using System;
 using System.Linq;
 using System.Net;
-using System.Text.Json;
 using System.Threading;
 
 public static class Client
 {
     public static void Main(string[] args)
     {
-        var console = new ConsoleUI(new ClientCommandFactory());
-        Thread consoleThread = new Thread(console.Run) { IsBackground = true };
-        consoleThread.Start();
-
-        Logger.Instance.Attach(new ConsoleUISinkAdapter(console));
+        Logger.Instance.MinimumLevel = LogLevel.Trace;
 
         string? logArg = args.FirstOrDefault(a => a.StartsWith("--log=", StringComparison.OrdinalIgnoreCase))?[6..];
         if (logArg != null)
@@ -29,9 +24,6 @@ public static class Client
             if (targets.Contains("debug", StringComparer.OrdinalIgnoreCase))
                 Logger.Instance.Attach(new DebugSink());
         }
-
-        Logger.Instance.MinimumLevel = LogLevel.Trace;
-        console.WriteLine("Logger Minimum Level: Trace");
 
         string serverAddress = null;
 
@@ -48,8 +40,6 @@ public static class Client
 
         Guid playerId = Guid.NewGuid();
 
-        console.WriteLine("Player ID: " + playerId);
-
         LocalServer localServer = null;
         RenderWorldUpdater renderWorldUpdater = new RenderWorldUpdater();
 
@@ -63,7 +53,8 @@ public static class Client
 
             if (parts.Length != 2)
             {
-                console.WriteLine("Invalid server address. " + "Expected ip:port.");
+                Logger.Instance.Fatal("Invalid server address. " + "Expected ip:port.");
+                Console.WriteLine("Invalid server address. " + "Expected ip:port.");
                 return;
             }
 
@@ -71,7 +62,8 @@ public static class Client
 
             if (!IPAddress.TryParse(parts[0], out address))
             {
-                console.WriteLine("Invalid IP address: " + parts[0]);
+                Logger.Instance.Fatal("Invalid IP address: " + parts[0]);
+                Console.WriteLine("Invalid IP address: " + parts[0]);
                 return;
             }
 
@@ -79,12 +71,24 @@ public static class Client
 
             if (!int.TryParse(parts[1], out port) || port < 1 || port > 65535)
             {
-                console.WriteLine("Invalid port: " + parts[1]);
+                Logger.Instance.Fatal("Invalid port: " + parts[1]);
+                Console.WriteLine("Invalid port: " + parts[1]);
                 return;
             }
 
             localServer = new LocalServer(input, renderWorldUpdater, playerId, new IPEndPoint(address, port));
         }
+
+        IGameMediator mediator = new ClientMediator(localServer);
+        var console = new ConsoleUI(new ClientCommandFactory(mediator));
+        Logger.Instance.Attach(new ConsoleUISinkAdapter(console));
+
+        Thread consoleThread = new Thread(console.Run) { IsBackground = true };
+        consoleThread.Start();
+
+        Logger.Instance.Info("Player ID: " + playerId);
+
+        Logger.Instance.Info("Logger Minimum Level: Trace");
 
         localServer.Start();
 

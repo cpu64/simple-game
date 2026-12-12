@@ -276,4 +276,17 @@ public class RemoteServer
             }
         }
     }
+
+    public CommandResult RemoveEntities(EntityFilter filter)
+    {
+        if (filter == null)
+            return CommandResult.Fail("Entity filter cannot be null.");
+
+        lock (worldLock)
+        {
+            int removed = world.RemoveEntities(filter);
+
+            return CommandResult.Ok($"Removed {removed} entities.");
+        }
+    }
 }

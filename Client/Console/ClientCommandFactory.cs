@@ -1,10 +1,10 @@
 public sealed class ClientCommandFactory : CommandFactory
 {
-    public ClientCommandFactory()
-        : base(CreateHandlers()) { }
+    public ClientCommandFactory(IGameMediator mediator)
+        : base(CreateHandlers(mediator)) { }
 
-    private static CommandHandler CreateHandlers()
+    private static CommandHandler CreateHandlers(IGameMediator mediator)
     {
-        return CreateSharedHandlers();
+        return CreateSharedHandlers(mediator);
     }
 }

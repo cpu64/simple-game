@@ -10,11 +10,11 @@ public abstract class CommandFactory
         _firstHandler = firstHandler;
     }
 
-    protected static CommandHandler CreateSharedHandlers()
+    protected static CommandHandler CreateSharedHandlers(IGameMediator mediator)
     {
         CommandHandler shared = new SetLogLevelCommandHandler();
 
-        shared.SetNext(new SetLogCategoryCommandHandler());
+        shared.SetNext(new SetLogCategoryCommandHandler()).SetNext(new RemoveCommandHandler(mediator));
 
         return shared;
     }

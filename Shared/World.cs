@@ -14,6 +14,8 @@ public class World : IBinarySerializable
     public IEnumerable<T> Get<T>()
         where T : Entity => Entities.OfType<T>();
 
+    public int RemoveEntities(EntityFilter filter) => Entities.RemoveAll(filter.Matches);
+
     public World()
     {
         Tick = 0;
