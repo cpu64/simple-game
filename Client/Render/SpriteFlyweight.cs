@@ -32,7 +32,7 @@ public class SpriteFlyweight : IDisposable
             return proxy;
 
         proxy = new TextureProxy(loader, asset, placeholder);
-        // proxy = new RealTexture(AssetRegistry.GetPath(asset));
+        // proxy = new RealTexture(asset, AssetRegistry.GetPath(asset));
 
         textures.Add(asset, proxy);
 
