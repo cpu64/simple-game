@@ -8,9 +8,7 @@ using Raylib_cs;
 
 public static class GameWindow
 {
-    public static WidgetContainer hudRoot = null;
-
-    public static void Run(LocalServer server, SharedInputState input, RenderWorldUpdater renderWorldUpdater, Guid playerId)
+    public static void Run(IGameMediator mediator, SharedInputState input, RenderWorldUpdater renderWorldUpdater)
     {
         Raylib.SetTraceLogLevel(TraceLogLevel.Warning);
         Raylib.InitWindow(1280, 960, "Terraria Prototype");
@@ -23,7 +21,7 @@ public static class GameWindow
         var primitiveRenderer = new PrimitiveRenderer();
         IRenderer currentRenderer = primitiveRenderer;
 
-        var healthBar = new PlayerHealthBar(new Rectangle(16, 16, 220, 26), currentRenderer, () => server.GetLocalPlayer(playerId));
+        var healthBar = new PlayerHealthBar(new Rectangle(16, 16, 220, 26), currentRenderer, () => mediator.GetLocalPlayer());
 
         var manaBar = new ProgressBar(
             new Rectangle(16, 48, 220, 14),
@@ -44,9 +42,10 @@ public static class GameWindow
         hotbar.AddSlot("Ropes", "Ropes");
         hotbar.AddSlot("Gem", "Gem");
 
-        hudRoot = new WidgetContainer(new Rectangle(0, 0, 1280, 960), currentRenderer); // Client
+        var hudRoot = new WidgetContainer(new Rectangle(0, 0, 1280, 960), currentRenderer); // Client
         hudRoot.Add(statusPanel);
         hudRoot.Add(hotbar);
+        mediator.RegisterHud(hudRoot);
 
         try
         {
@@ -62,13 +61,20 @@ public static class GameWindow
                     {
                         currentRenderer = (currentRenderer == primitiveRenderer) ? spriteRenderer : primitiveRenderer;
                         hudRoot.SetRenderer(currentRenderer);
+                        mediator.NotifyRendererChanged(currentRenderer.GetType().Name);
                     }
 
                     if (Raylib.IsKeyPressed(KeyboardKey.F2))
+                    {
                         statusPanel.IsVisible = !statusPanel.IsVisible;
+                        mediator.NotifyHudElementToggled("Status panel", statusPanel.IsVisible);
+                    }
 
                     if (Raylib.IsKeyPressed(KeyboardKey.Tab))
+                    {
                         hotbar.IsVisible = !hotbar.IsVisible;
+                        mediator.NotifyHudElementToggled("Hotbar", hotbar.IsVisible);
+                    }
 
                     if (Raylib.IsKeyPressed(KeyboardKey.One))
                         hotbar.SelectSlot(0);
@@ -105,7 +111,7 @@ public static class GameWindow
         {
             sprites.Dispose();
             spriteRenderer.Dispose();
-            server.Stop();
+            mediator.Stop();
             Raylib.CloseWindow();
         }
     }

@@ -79,8 +79,10 @@ public static class Client
             localServer = new LocalServer(input, renderWorldUpdater, playerId, new IPEndPoint(address, port));
         }
 
-        IGameMediator mediator = new ClientMediator(localServer);
+        var mediator = new ClientMediator(localServer);
         var console = new ConsoleUI(new ClientCommandFactory(mediator));
+        mediator.RegisterConsole(console);
+        localServer.SetMediator(mediator);
         Logger.Instance.Attach(new ConsoleUISinkAdapter(console));
 
         Thread consoleThread = new Thread(console.Run) { IsBackground = true };
@@ -92,6 +94,6 @@ public static class Client
 
         localServer.Start();
 
-        GameWindow.Run(localServer, input, renderWorldUpdater, playerId);
+        GameWindow.Run(mediator, input, renderWorldUpdater);
     }
 }

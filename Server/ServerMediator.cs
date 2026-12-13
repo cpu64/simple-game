@@ -28,4 +28,16 @@ public sealed class ServerMediator : IGameMediator
     {
         return Result<bool, string>.Fail("Toggling HUD is not supported on a remote server.");
     }
+
+    public Player? GetLocalPlayer() => null;
+
+    public void RegisterHud(IHudTarget hud) { }
+
+    public void NotifyRendererChanged(string rendererName) { }
+
+    public void NotifyHudElementToggled(string elementName, bool isVisible) { }
+
+    public void NotifyPlayerDamaged(int health, int maxHealth) { }
+
+    public void Stop() => _server.Stop();
 }
