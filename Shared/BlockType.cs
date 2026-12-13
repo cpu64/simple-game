@@ -1,6 +1,6 @@
 public enum BlockType
 {
     Grass,
-    Rock,
+    Stone,
     Iron,
 }

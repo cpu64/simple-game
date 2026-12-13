@@ -21,17 +21,17 @@ public static class AssetRegistry
     {
         return asset switch
         {
-            AssetId.Player => "Assets/placeholder.png",
+            AssetId.Player => "Assets/player.png",
 
-            AssetId.Bat => "Assets/placeholder.png",
-            AssetId.Cow => "Assets/placeholder.png",
+            AssetId.Bat => "Assets/bat.png",
+            AssetId.Cow => "Assets/cow.png",
             AssetId.Eagle => "Assets/placeholder.png",
             AssetId.Harpy => "Assets/placeholder.png",
             AssetId.Slime => "Assets/slime.png",
-            AssetId.Spider => "Assets/placeholder.png",
+            AssetId.Spider => "Assets/spider.png",
 
-            AssetId.Grass => "Assets/placeholder.png",
-            AssetId.Stone => "Assets/placeholder.png",
+            AssetId.Grass => "Assets/grass.png",
+            AssetId.Stone => "Assets/stone.png",
 
             _ => throw new ArgumentOutOfRangeException(nameof(asset)),
         };
