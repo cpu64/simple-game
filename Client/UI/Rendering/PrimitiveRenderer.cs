@@ -3,7 +3,7 @@ namespace Client.UI.Rendering;
 using System;
 using Raylib_cs;
 
-public class PrimitiveRenderer : RendererBase // ConcreteClass
+public sealed class PrimitiveRenderer : RendererBase // ConcreteClass
 {
     private static readonly Color SurfaceFillColor = new(35, 35, 40, 255);
     private static readonly Color SurfaceWireColor = new(160, 160, 170, 255);
