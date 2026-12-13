@@ -4,12 +4,14 @@ using System.Collections.Generic;
 
 public class CommandHandlerIterator : IEnumerator<CommandHandler>
 {
+    private readonly CommandHandler first;
     private CommandHandler? current;
     private CommandHandler? next;
 
     public CommandHandlerIterator(CommandHandler first)
     {
-        next = first ?? throw new ArgumentNullException(nameof(first));
+        this.first = first ?? throw new ArgumentNullException(nameof(first));
+        next = this.first;
     }
 
     public CommandHandler Current
@@ -41,7 +43,8 @@ public class CommandHandlerIterator : IEnumerator<CommandHandler>
 
     public void Reset()
     {
-        throw new NotSupportedException();
+        current = null;
+        next = first;
     }
 
     public void Dispose() { }

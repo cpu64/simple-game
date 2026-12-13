@@ -20,7 +20,7 @@ public sealed class ShowHUDCommand : Command
         if (result.IsSuccess)
         {
             _previous = result.Value;
-            return CommandResult.Ok($"The HUD is now {GetStateDescription(result.Value)}.");
+            return CommandResult.Ok($"The HUD is now {GetStateDescription(true)}.");
         }
 
         return CommandResult.Fail(result.Error);

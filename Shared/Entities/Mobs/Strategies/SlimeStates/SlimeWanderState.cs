@@ -31,10 +31,19 @@ public class SlimeWanderState : ISlimeState
         return new SlimeNormalJumpState();
     }
 
+    public void OnEnter(Slime slime, Player? target)
+    {
+        float facingDirection = slime.Rotation >= 0.0f && slime.Rotation < MathF.PI ? 1.0f : -1.0f;
+        slime.Velocity = new Vector2(facingDirection * 2.0f, -4.5f);
+        slime.JumpTimer = Slime.JumpIntervalTicks;
+    }
+
+    public void Update(Slime slime, World world, Player? target) { }
+
     public void Serialize(BinaryStreamHandler writer) { }
 
     public static IBinarySerializable Deserialize(BinaryStreamHandler reader)
     {
-        return new SlimeIdleState();
+        return new SlimeWanderState();
     }
 }

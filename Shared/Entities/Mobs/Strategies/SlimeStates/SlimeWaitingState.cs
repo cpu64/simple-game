@@ -8,10 +8,18 @@ public class SlimeWaitingState : ISlimeState
         return this;
     }
 
+    public void OnEnter(Slime slime, Player? target) { }
+
+    public void Update(Slime slime, World world, Player? target)
+    {
+        if (slime.JumpTimer > 0)
+            slime.JumpTimer--;
+    }
+
     public void Serialize(BinaryStreamHandler writer) { }
 
     public static IBinarySerializable Deserialize(BinaryStreamHandler reader)
     {
-        return new SlimeIdleState();
+        return new SlimeWaitingState();
     }
 }
