@@ -8,7 +8,18 @@ public sealed class ExpressionIterator : IEnumerator<Expression>
 
     private readonly Expression _root;
 
-    public Expression Current { get; private set; }
+    private Expression? _current;
+
+    public Expression Current
+    {
+        get
+        {
+            if (_current == null)
+                throw new InvalidOperationException("Iterator is not positioned on an expression.");
+
+            return _current;
+        }
+    }
 
     object IEnumerator.Current => Current;
 
@@ -23,15 +34,13 @@ public sealed class ExpressionIterator : IEnumerator<Expression>
     {
         if (_stack.Count == 0)
         {
-            Current = null;
+            _current = null;
             return false;
         }
 
-        Current = _stack.Pop();
+        _current = _stack.Pop();
 
-        List<Expression> children = new List<Expression>(
-            Current.GetChildren()
-        );
+        List<Expression> children = new List<Expression>(_current.GetChildren());
 
         for (int i = children.Count - 1; i >= 0; i--)
         {
@@ -45,10 +54,8 @@ public sealed class ExpressionIterator : IEnumerator<Expression>
     {
         _stack.Clear();
         _stack.Push(_root);
-        Current = null;
+        _current = null;
     }
 
-    public void Dispose()
-    {
-    }
+    public void Dispose() { }
 }
