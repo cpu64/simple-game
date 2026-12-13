@@ -38,6 +38,8 @@ public class TextureLoader : IDisposable
         {
             try
             {
+                // Thread.Sleep(1000); //artificial delay (ms)
+
                 Image image = Raylib.LoadImage(request.Path);
 
                 if (!Raylib.IsImageValid(image))
