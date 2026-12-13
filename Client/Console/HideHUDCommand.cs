@@ -20,7 +20,7 @@ public sealed class HideHUDCommand : Command
         if (result.IsSuccess)
         {
             _previous = result.Value;
-            return CommandResult.Ok($"The HUD is now {GetStateDescription(result.Value)}.");
+            return CommandResult.Ok($"The HUD is now {GetStateDescription(false)}.");
         }
 
         return CommandResult.Fail(result.Error);

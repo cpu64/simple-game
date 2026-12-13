@@ -26,6 +26,9 @@ public sealed class ClientMediator : IGameMediator
 
     public Result<bool, string> ShowHUD()
     {
+        if (GameWindow.hudRoot == null)
+            return Result<bool, string>.Fail("HUD is not initialized yet.");
+
         Result<bool, string> result = Result<bool, string>.Ok(GameWindow.hudRoot.IsVisible);
         GameWindow.hudRoot.IsVisible = true;
         return result;
@@ -33,6 +36,9 @@ public sealed class ClientMediator : IGameMediator
 
     public Result<bool, string> HideHUD()
     {
+        if (GameWindow.hudRoot == null)
+            return Result<bool, string>.Fail("HUD is not initialized yet.");
+
         Result<bool, string> result = Result<bool, string>.Ok(GameWindow.hudRoot.IsVisible);
         GameWindow.hudRoot.IsVisible = false;
         return result;
