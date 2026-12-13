@@ -60,6 +60,8 @@ public sealed class RenderWorldUpdater
                 currentPosition = currentRemotePosition;
             }
 
+            int facingDirection = GetFacingDirection(entity);
+
             // Bullets are represented by circles.
             if (entity is Bullet bullet)
             {
@@ -91,10 +93,11 @@ public sealed class RenderWorldUpdater
                 {
                     sprite.PreviousPosition = previousPosition;
                     sprite.CurrentPosition = currentPosition;
+                    sprite.FacingDirection = facingDirection;
                 }
                 else
                 {
-                    renderWorld.Entities[id] = new RenderSprite(previousPosition, currentPosition, size, assetId);
+                    renderWorld.Entities[id] = new RenderSprite(previousPosition, currentPosition, size, assetId) { FacingDirection = facingDirection };
                 }
             }
         }
@@ -107,5 +110,13 @@ public sealed class RenderWorldUpdater
         }
 
         return renderWorld;
+    }
+
+    private static int GetFacingDirection(Entity entity)
+    {
+        if (entity is not IFacing facing)
+            return 1;
+
+        return MathF.Cos(facing.Rotation) >= 0 ? 1 : -1;
     }
 }

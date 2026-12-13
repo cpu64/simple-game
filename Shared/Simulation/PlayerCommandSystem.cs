@@ -27,10 +27,16 @@ public static class PlayerCommandSystem
             float intendedVelocityX = 0.0f;
 
             if ((keys & KeyState.Left) != 0)
+            {
                 intendedVelocityX -= PlayerSpeed;
+                player.Rotation = MathF.PI;
+            }
 
             if ((keys & KeyState.Right) != 0)
+            {
                 intendedVelocityX += PlayerSpeed;
+                player.Rotation = 0f;
+            }
 
             if (intendedVelocityX != 0.0f)
             {
