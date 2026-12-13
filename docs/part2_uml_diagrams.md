@@ -14,37 +14,7 @@
 - `TextAlign` *(enumeration — Parameter Type)*
 - `TextSize` *(enumeration — Parameter Type)*
 
-### Before
-Before introducing `RendererBase`, both `PrimitiveRenderer` and `SpriteRenderer` implement `IRenderer` directly, duplicating bounds checks, clipped-rectangle calculations, and text-alignment math.
-
-```mermaid
-classDiagram
-    class IRenderer {
-        <<interface>>
-        +DrawSurface(bounds: Rectangle, key: VisualKey) void
-        +DrawClippedSurface(bounds: Rectangle, key: VisualKey, ratio: float, axis: ClipAxis) void
-        +DrawText(bounds: Rectangle, text: string, align: TextAlign, size: TextSize) void
-    }
-
-    class PrimitiveRenderer {
-        <<sealed>>
-        +DrawSurface(bounds: Rectangle, key: VisualKey) void
-        +DrawClippedSurface(bounds: Rectangle, key: VisualKey, ratio: float, axis: ClipAxis) void
-        +DrawText(bounds: Rectangle, text: string, align: TextAlign, size: TextSize) void
-    }
-
-    class SpriteRenderer {
-        <<sealed>>
-        +DrawSurface(bounds: Rectangle, key: VisualKey) void
-        +DrawClippedSurface(bounds: Rectangle, key: VisualKey, ratio: float, axis: ClipAxis) void
-        +DrawText(bounds: Rectangle, text: string, align: TextAlign, size: TextSize) void
-    }
-
-    IRenderer <|.. PrimitiveRenderer
-    IRenderer <|.. SpriteRenderer
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class IRenderer {
@@ -118,49 +88,7 @@ classDiagram
 - `EntityFilterInterpreter` *(static class — Client)*
 - `EntityFilter` *(sealed class — Filter Predicate)*
 
-### Before
-Without dedicated iterators, callers directly traverse each aggregate's internal representation (`World.Entities` list, linked `CommandHandler.Next` nodes, and recursive `Expression` AST children).
-
-```mermaid
-classDiagram
-    class LocalServer {
-        +GetEntities(filter: EntityFilter) List~Entity~
-    }
-
-    class World {
-        +Entities: List~Entity~
-    }
-
-    class CommandFactory {
-        <<abstract>>
-        -_firstHandler: CommandHandler
-        +GetHelp() string
-    }
-
-    class CommandHandler {
-        <<abstract>>
-        #Next: CommandHandler?
-        +CommandName: string
-        +Description: string
-    }
-
-    class EntityFilterInterpreter {
-        <<static>>
-        +Parse(input: string)$ EntityFilter
-    }
-
-    class Expression {
-        <<abstract>>
-        +GetChildren()* IEnumerable~Expression~
-    }
-
-    LocalServer --> World : manually filters List~Entity~
-    CommandFactory --> CommandHandler : walks Next pointer
-    CommandHandler --> CommandHandler : Next
-    EntityFilterInterpreter --> Expression : manual DFS recursion
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class IEnumerator~T~ {
@@ -272,36 +200,7 @@ classDiagram
 - `GameWindow` *(static class — Client)*
 - `Block` *(class/struct — Extrinsic State Holder)*
 
-### Before
-Without flyweight sharing, every `RenderSprite` and `Block` instance loads and stores its own duplicate `Texture2D` in GPU memory for identical entity and tile types.
-
-```mermaid
-classDiagram
-    class GameWindow {
-        <<static>>
-        -RenderBlocks(world: RenderWorld)$ void
-        -RenderEntities(world: RenderWorld)$ void
-    }
-
-    class RenderSprite {
-        -texture: Texture2D
-        +PreviousPosition: Vector2
-        +CurrentPosition: Vector2
-        +FacingDirection: int
-        +Render(alpha: float) void
-    }
-
-    class Block {
-        +Type: BlockType
-        +Position: Vector2
-        +Texture: Texture2D
-    }
-
-    GameWindow ..> RenderSprite : renders each
-    GameWindow ..> Block : renders each
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class SpriteFlyweight {
@@ -410,43 +309,7 @@ classDiagram
 - `IHudTarget` *(interface — HUD Target Contract)*
 - `IRenderer` *(interface — Widget Renderer)*
 
-### Before
-Without a Composite HUD hierarchy, `GameWindow` stores separate references to `PlayerHealthBar`, `ProgressBar`, and `List~ItemSlot~`, manually repeating `SetRenderer`, visibility checks, and `Draw` calls for each element.
-
-```mermaid
-classDiagram
-    class GameWindow {
-        <<static>>
-        -healthBar: PlayerHealthBar
-        -manaBar: ProgressBar
-        -slots: List~ItemSlot~
-        +Run(...)$ void
-    }
-
-    class PlayerHealthBar {
-        +IsVisible: bool
-        +SetRenderer(r: IRenderer) void
-        +Draw() void
-    }
-
-    class ProgressBar {
-        +IsVisible: bool
-        +SetRenderer(r: IRenderer) void
-        +Draw() void
-    }
-
-    class ItemSlot {
-        +IsVisible: bool
-        +SetRenderer(r: IRenderer) void
-        +Draw() void
-    }
-
-    GameWindow --> PlayerHealthBar
-    GameWindow --> ProgressBar
-    GameWindow --> "*" ItemSlot
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class GameWindow {
@@ -541,35 +404,7 @@ classDiagram
 - `SlimeJumpStrategy` *(class — Context Driver / ConcreteStrategy)*
 - `IMobMovementStrategy` *(interface — Movement Strategy)*
 
-### Before
-Before extracting state classes, `Slime` tracks behavior with a `SlimeStateEnum` field and `SlimeJumpStrategy.UpdateMovement` handles every state's transitions, jump velocities, and cooldown decrements inside one monolithic `switch` statement.
-
-```mermaid
-classDiagram
-    class Slime {
-        +State: SlimeStateEnum
-        +JumpTimer: long
-        +Velocity: Vector2
-    }
-
-    class SlimeStateEnum {
-        <<enumeration>>
-        Idle
-        Waiting
-        Wander
-        WeakJump
-        NormalJump
-    }
-
-    class SlimeJumpStrategy {
-        +UpdateMovement(mob: Mob, world: World) void
-    }
-
-    Slime --> SlimeStateEnum : State
-    SlimeJumpStrategy ..> Slime : switch on State
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class Slime {
@@ -682,33 +517,7 @@ stateDiagram-v2
 - `AssetRegistry` *(static class — Path Resolver)*
 - `AssetId` *(enumeration — Asset Key)*
 
-### Before
-Without `TextureProxy`, `SpriteFlyweight.Get` instantiates `RealTexture` eagerly on the main render thread via `Raylib.LoadTexture`, blocking frame rendering while textures load from disk.
-
-```mermaid
-classDiagram
-    class SpriteFlyweight {
-        -textures: Dictionary~AssetId, RealTexture~
-        +Get(asset: AssetId) RealTexture
-    }
-
-    class RealTexture {
-        <<sealed>>
-        -texture: Texture2D
-        +AssetId: AssetId
-        +GetTexture() Texture2D
-    }
-
-    class AssetRegistry {
-        <<static>>
-        +GetPath(asset: AssetId)$ string
-    }
-
-    SpriteFlyweight "1" o-- "*" RealTexture : eagerly loads on main thread
-    SpriteFlyweight ..> AssetRegistry : GetPath
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class ITexture {
@@ -806,36 +615,7 @@ classDiagram
 - `HideHUDCommandHandler` *(sealed class — ConcreteHandler)*
 - `StopServerCommandHandler` *(sealed class — ConcreteHandler)*
 
-### Before
-A single monolithic `CommandFactory.Create(input)` method parsed every client, server, and shared command in one long `if / else if` chain, coupling all command grammars and dependencies inside one class.
-
-```mermaid
-classDiagram
-    class ConsoleUI {
-        -CommandFactory _commandFactory
-        -ExecuteCommand(string input) void
-    }
-
-    class CommandFactory {
-        +Create(string input) CommandHandlerResult
-        -ParseSetLogLevel(string[] parts) CommandHandlerResult
-        -ParseRemove(string[] parts) CommandHandlerResult
-        -ParseDumpEntities(string[] parts) CommandHandlerResult
-        -ParseShowHUD(string[] parts) CommandHandlerResult
-        -ParseStop(string[] parts) CommandHandlerResult
-    }
-
-    class Command {
-        <<abstract>>
-        +Execute()* CommandResult
-        +Undo()* CommandResult
-    }
-
-    ConsoleUI --> CommandFactory
-    CommandFactory ..> Command : creates all concrete commands
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class CommandFactory {
@@ -996,51 +776,7 @@ classDiagram
 - `SimpleBullet` *(class — ConcreteElement)*
 - `DumpEntitiesCommand` *(sealed class — Client)*
 
-### Before
-Every `Entity` subclass had to implement `ToJson()`, `ToXml()`, and `ToTxt()` directly, mixing export format details into domain entities and requiring edits across all entity classes for every new format.
-
-```mermaid
-classDiagram
-    class DumpEntitiesCommand {
-        <<sealed>>
-        -EntityFormat _format
-        +Execute() CommandResult
-    }
-
-    class Entity {
-        <<abstract>>
-        +EntityId Id
-        +Vector2 Position
-        +ToJson()* string
-        +ToXml()* string
-        +ToTxt()* string
-    }
-
-    class Player {
-        +ToJson() string
-        +ToXml() string
-        +ToTxt() string
-    }
-
-    class Slime {
-        +ToJson() string
-        +ToXml() string
-        +ToTxt() string
-    }
-
-    class SimpleBullet {
-        +ToJson() string
-        +ToXml() string
-        +ToTxt() string
-    }
-
-    Entity <|-- Player
-    Entity <|-- Slime
-    Entity <|-- SimpleBullet
-    DumpEntitiesCommand ..> Entity
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class IEntityVisitor {
@@ -1211,34 +947,7 @@ classDiagram
 - `RemoveCommandHandler` *(sealed class — Client)*
 - `DumpEntitiesCommandHandler` *(sealed class — Client)*
 
-### Before
-`RemoveCommandHandler` and `DumpEntitiesCommandHandler` could only parse fixed single flags (`remove-by-id`, `remove-by-type`), with no composable boolean grammar for combining or negating filters.
-
-```mermaid
-classDiagram
-    class RemoveCommandHandler {
-        <<sealed>>
-        #TryHandle(string input) CommandHandlerResult
-    }
-
-    class DumpEntitiesCommandHandler {
-        <<sealed>>
-        #TryHandle(string input) CommandHandlerResult
-    }
-
-    class EntityFilter {
-        <<sealed>>
-        -Func~Entity, bool~ _predicate
-        +Matches(Entity entity) bool
-        +ById(EntityId id)$ EntityFilter
-        +ByType(Type type)$ EntityFilter
-    }
-
-    RemoveCommandHandler ..> EntityFilter : single flag only
-    DumpEntitiesCommandHandler ..> EntityFilter : single flag only
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class RemoveCommandHandler {
@@ -1393,38 +1102,7 @@ classDiagram
 - `RemoveCommand` *(sealed class — Console Command Colleague)*
 - `DumpEntitiesCommand` *(sealed class — Console Command Colleague)*
 
-### Before
-`GameWindow` called `LocalServer` directly and exposed static HUD state for console commands to mutate, creating tight peer-to-peer coupling with no way for `GameWindow` or `LocalServer` to notify `ConsoleUI` or restore the HUD.
-
-```mermaid
-classDiagram
-    class GameWindow {
-        +WidgetContainer hudRoot$
-        +Run(LocalServer server)$ void
-    }
-
-    class LocalServer {
-        +GetLocalPlayer() Player?
-        +RemoveEntities(EntityFilter filter) CommandResult
-        +Stop() void
-    }
-
-    class HideHUDCommand {
-        <<sealed>>
-        +Execute() CommandResult
-    }
-
-    class ConsoleUI {
-        <<sealed>>
-        +WriteLine(string message) void
-    }
-
-    GameWindow --> LocalServer : calls directly
-    HideHUDCommand --> GameWindow : mutates static hudRoot
-    ConsoleUI ..> HideHUDCommand : executes
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class IGameMediator {
@@ -1578,39 +1256,7 @@ classDiagram
 - `RestoreWorldCommand` *(sealed class — Command Triggering Restore)*
 - `IGameMediator` *(interface — Mediator Forwarding Save/Restore)*
 
-### Before
-`WorldHistory` stored raw `World` copies directly in a `Stack<World>`, exposing mutable `Blocks` and `Entities` lists to any external caller and breaking state encapsulation.
-
-```mermaid
-classDiagram
-    class World {
-        +long Tick
-        +List~Block~ Blocks
-        +List~Entity~ Entities
-        +EntityId NextEntityId
-        +Copy() World
-    }
-
-    class WorldHistory {
-        <<sealed>>
-        -Stack~World~ _snapshots
-        +Save(World world) void
-        +Pop() World
-    }
-
-    class LocalServer {
-        -World world
-        -WorldHistory _worldHistory
-        +SaveWorldState() CommandResult
-        +RestoreWorldState() CommandResult
-    }
-
-    WorldHistory o-- "0..*" World : exposes mutable copies
-    LocalServer *-- WorldHistory
-    LocalServer --> World
-```
-
-### After
+### Class Diagram
 ```mermaid
 classDiagram
     class IWorldMemento {
