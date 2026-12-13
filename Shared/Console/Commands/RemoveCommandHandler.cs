@@ -22,6 +22,11 @@ public sealed class RemoveCommandHandler : CommandHandler
             return CommandHandlerResult.NotHandled();
         }
 
+        if (parts.Length < 2)
+        {
+            return CommandHandlerResult.Fail($"Usage: {CommandName} <filter>");
+        }
+
         string expression = string.Join(" ", parts.Skip(1));
 
         try
@@ -30,7 +35,7 @@ public sealed class RemoveCommandHandler : CommandHandler
 
             return CommandHandlerResult.Success(new RemoveCommand(_mediator, filter));
         }
-        catch (FormatException exception)
+        catch (Exception exception)
         {
             return CommandHandlerResult.Fail(exception.Message);
         }
