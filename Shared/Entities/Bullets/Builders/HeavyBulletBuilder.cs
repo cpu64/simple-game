@@ -4,14 +4,15 @@ public class HeavyBulletBuilder : BulletBuilder
 {
     private Vector2 _collisionSize;
     private float _gravitationalAcceleration;
+    private static readonly Vector2 _size = new Vector2(0.8f, 0.8f);
 
     public HeavyBulletBuilder()
     {
         Damage = 25;
-        DamageBox = new Vector2(0.2f, 0.2f);
+        DamageBox = _size;
         KnockBackMultiplier = 1.5f;
         Speed = 8.0f;
-        _collisionSize = new Vector2(0.2f, 0.2f);
+        _collisionSize = _size;
         _gravitationalAcceleration = 0.5f;
         TicksLeft = 300;
     }

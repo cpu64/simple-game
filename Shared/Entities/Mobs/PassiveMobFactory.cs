@@ -23,7 +23,7 @@ public class PassiveMobFactory : IMobFactory
         _cowPrototype = new Cow(
             new EntityId(0),
             Vector2.Zero,
-            collisionSize: new Vector2(1.2f, 1.2f),
+            collisionSize: new Vector2(0.9f, 0.9f),
             rotation: 0.0f,
             gravitationalAcceleration: 16.0f,
             maxHealth: 100,

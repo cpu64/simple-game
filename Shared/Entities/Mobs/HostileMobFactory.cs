@@ -27,7 +27,7 @@ public class HostileMobFactory : IMobFactory
             new EntityId(0),
             Vector2.Zero,
             jumpTimer: 0,
-            collisionSize: new Vector2(1.0f, 1.0f),
+            collisionSize: new Vector2(0.9f, 0.9f),
             damage: 10,
             damageBox: new Vector2(1.0f, 1.0f),
             knockBackMultiplier: 1.0f,
@@ -43,7 +43,7 @@ public class HostileMobFactory : IMobFactory
         _spiderPrototype = new Spider(
             new EntityId(0),
             Vector2.Zero,
-            collisionSize: new Vector2(1.0f, 1.0f),
+            collisionSize: new Vector2(0.9f, 0.9f),
             damage: 10,
             damageBox: new Vector2(1.0f, 1.0f),
             knockBackMultiplier: 1.0f,
