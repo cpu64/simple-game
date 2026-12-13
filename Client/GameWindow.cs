@@ -12,7 +12,8 @@ public static class GameWindow
 
     public static void Run(LocalServer server, SharedInputState input, RenderWorldUpdater renderWorldUpdater, Guid playerId)
     {
-        Raylib.InitWindow(800, 600, "Terraria Prototype");
+        Raylib.SetTraceLogLevel(TraceLogLevel.Warning);
+        Raylib.InitWindow(1280, 960, "Terraria Prototype");
 
         var sprites = new SpriteFlyweight();
 
@@ -36,14 +37,14 @@ public static class GameWindow
         statusPanel.Add(healthBar);
         statusPanel.Add(manaBar);
 
-        var hotbar = new Hotbar(new Rectangle(264, 536, 0, 48), currentRenderer);
+        var hotbar = new Hotbar(new Rectangle(504, 900, 0, 48), currentRenderer);
         hotbar.AddSlot("Pickaxe", "Pickaxe");
         hotbar.AddSlot("Sword", "Sword");
         hotbar.AddSlot("Platforms", "Platforms");
         hotbar.AddSlot("Ropes", "Ropes");
         hotbar.AddSlot("Gem", "Gem");
 
-        hudRoot = new WidgetContainer(new Rectangle(0, 0, 800, 600), currentRenderer); // Client
+        hudRoot = new WidgetContainer(new Rectangle(0, 0, 1280, 960), currentRenderer); // Client
         hudRoot.Add(statusPanel);
         hudRoot.Add(hotbar);
 
@@ -87,7 +88,7 @@ public static class GameWindow
                     bool isDay = (world.Tick % GameConstants.FullDayNightCycleTicks) < GameConstants.DayNightDurationTicks;
                     Raylib.ClearBackground(isDay ? new Color(45, 55, 70, 255) : new Color(15, 15, 25, 255));
 
-                    RenderBlocks(world);
+                    RenderBlocks(world, sprites);
 
                     RenderEntities(world, sprites);
 
@@ -117,16 +118,28 @@ public static class GameWindow
         }
     }
 
-    private static void RenderBlocks(RenderWorld world)
+    private static void RenderBlocks(RenderWorld world, SpriteFlyweight sprites)
     {
         foreach (Block block in world.Blocks)
         {
-            Raylib.DrawRectangle(
-                (int)Math.Round(block.Position.X * GameConstants.PixelsPerUnit),
-                (int)Math.Round(block.Position.Y * GameConstants.PixelsPerUnit),
-                (int)Math.Round(GameConstants.PixelsPerUnit),
-                (int)Math.Round(GameConstants.PixelsPerUnit),
-                Color.Green
+            Texture2D texture;
+
+            if (block.Type == BlockType.Grass)
+            {
+                texture = sprites.Get(AssetId.Grass).GetTexture();
+            }
+            else
+            {
+                texture = sprites.Get(AssetId.Stone).GetTexture();
+            }
+
+            Raylib.DrawTexturePro(
+                texture,
+                new Rectangle(0, 0, texture.Width, texture.Height),
+                new Rectangle(block.Position.X * GameConstants.PixelsPerUnit, block.Position.Y * GameConstants.PixelsPerUnit, texture.Width, texture.Height),
+                Vector2.Zero,
+                0,
+                Color.White
             );
         }
     }
