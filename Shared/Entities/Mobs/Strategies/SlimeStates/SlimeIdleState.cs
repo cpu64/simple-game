@@ -30,6 +30,10 @@ public class SlimeIdleState : ISlimeState
         return new SlimeNormalJumpState();
     }
 
+    public void OnEnter(Slime slime, Player? target) { }
+
+    public void Update(Slime slime, World world, Player? target) { }
+
     public void Serialize(BinaryStreamHandler writer) { }
 
     public static IBinarySerializable Deserialize(BinaryStreamHandler reader)
