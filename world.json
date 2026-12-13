@@ -3,55 +3,6 @@
   "Blocks": [
     {
       "Position": {
-        "X": 0,
-        "Y": 0
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 39,
-        "Y": 0
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 0,
-        "Y": 1
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 39,
-        "Y": 1
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 0,
-        "Y": 2
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 39,
-        "Y": 2
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 0,
-        "Y": 3
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
         "X": 39,
         "Y": 3
       },
@@ -69,56 +20,56 @@
         "X": 39,
         "Y": 4
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 5
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 5
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 6
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 6
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 7
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 7
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 8
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
@@ -139,25 +90,53 @@
         "X": 39,
         "Y": 8
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 9
       },
-      "Type": 0
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 9
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 9
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 9
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
+        "Y": 10
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 10
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
         "Y": 10
       },
       "Type": 0
@@ -167,179 +146,725 @@
         "X": 38,
         "Y": 10
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 10
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 11
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 1,
         "Y": 11
       },
-      "Type": 0
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 11
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 11
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 11
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 12
       },
-      "Type": 0
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 12
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 12
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 38,
         "Y": 12
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 12
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 13
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
-        "X": 39,
+        "X": 1,
+        "Y": 13
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 36,
         "Y": 13
       },
       "Type": 0
     },
     {
       "Position": {
+        "X": 37,
+        "Y": 13
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 13
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 39,
+        "Y": 13
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
         "X": 0,
         "Y": 14
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 1,
         "Y": 14
       },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 32,
+        "Y": 14
+      },
       "Type": 0
+    },
+    {
+      "Position": {
+        "X": 33,
+        "Y": 14
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 34,
+        "Y": 14
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 35,
+        "Y": 14
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 36,
+        "Y": 14
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 14
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 38,
         "Y": 14
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 14
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 15
       },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 15
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 2,
+        "Y": 15
+      },
       "Type": 0
+    },
+    {
+      "Position": {
+        "X": 30,
+        "Y": 15
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 31,
+        "Y": 15
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 32,
+        "Y": 15
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 33,
+        "Y": 15
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 34,
+        "Y": 15
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 35,
+        "Y": 15
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 36,
+        "Y": 15
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 15
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 15
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 15
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 16
       },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 16
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 2,
+        "Y": 16
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 24,
+        "Y": 16
+      },
       "Type": 0
+    },
+    {
+      "Position": {
+        "X": 25,
+        "Y": 16
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 26,
+        "Y": 16
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 27,
+        "Y": 16
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 28,
+        "Y": 16
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 29,
+        "Y": 16
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 30,
+        "Y": 16
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 31,
+        "Y": 16
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 32,
+        "Y": 16
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 33,
+        "Y": 16
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 34,
+        "Y": 16
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 35,
+        "Y": 16
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 36,
+        "Y": 16
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 16
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 38,
         "Y": 16
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 16
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 17
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 1,
         "Y": 17
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 2,
         "Y": 17
       },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 20,
+        "Y": 17
+      },
       "Type": 0
+    },
+    {
+      "Position": {
+        "X": 21,
+        "Y": 17
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 22,
+        "Y": 17
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 23,
+        "Y": 17
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 24,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 25,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 26,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 27,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 28,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 29,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 30,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 31,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 32,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 33,
+        "Y": 17
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 34,
+        "Y": 17
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 17
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 18
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 1,
         "Y": 18
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 2,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 14,
+        "Y": 18
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 15,
+        "Y": 18
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 16,
+        "Y": 18
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 17,
+        "Y": 18
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 18,
+        "Y": 18
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 19,
+        "Y": 18
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 20,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 21,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 22,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 23,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 24,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 25,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 26,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 27,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 28,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 29,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 30,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 31,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 32,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 33,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 34,
+        "Y": 18
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
         "Y": 18
       },
       "Type": 0
@@ -349,28 +874,28 @@
         "X": 39,
         "Y": 18
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 1,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 2,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
@@ -381,21 +906,28 @@
     },
     {
       "Position": {
-        "X": 4,
-        "Y": 19
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 5,
-        "Y": 19
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
         "X": 6,
+        "Y": 19
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 7,
+        "Y": 19
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 8,
+        "Y": 19
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 9,
         "Y": 19
       },
       "Type": 0
@@ -433,518 +965,1687 @@
         "X": 14,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 15,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 16,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 17,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 18,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 19,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 20,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 21,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 22,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 23,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 24,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 25,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 26,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 27,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 28,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 29,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 30,
         "Y": 19
       },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 31,
-        "Y": 19
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 35,
-        "Y": 19
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 36,
-        "Y": 19
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 37,
-        "Y": 19
-      },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 38,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 19
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
         "Y": 20
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
-        "X": 31,
+        "X": 1,
         "Y": 20
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
-        "X": 39,
+        "X": 2,
         "Y": 20
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
-        "X": 0,
-        "Y": 21
+        "X": 3,
+        "Y": 20
       },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 32,
-        "Y": 21
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 39,
-        "Y": 21
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 0,
-        "Y": 22
-      },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 8,
-        "Y": 22
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 9,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 10,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 11,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 12,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 13,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 14,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 15,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 16,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 17,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 18,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 19,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 20,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 21,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 22,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 23,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 24,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 25,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 26,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 27,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 39,
+        "Y": 20
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 0,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 2,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 3,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 4,
+        "Y": 21
       },
       "Type": 0
     },
     {
       "Position": {
         "X": 9,
-        "Y": 22
+        "Y": 21
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 10,
-        "Y": 22
+        "Y": 21
       },
-      "Type": 0
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 11,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 12,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 13,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 14,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 15,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 16,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 17,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 18,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 19,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 20,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 21,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 22,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 23,
+        "Y": 21
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 24,
+        "Y": 21
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 33,
-        "Y": 22
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 39,
-        "Y": 22
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 0,
-        "Y": 23
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 39,
-        "Y": 23
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 0,
-        "Y": 24
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 36,
-        "Y": 24
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 37,
-        "Y": 24
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 38,
-        "Y": 24
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 39,
-        "Y": 24
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 0,
-        "Y": 25
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 5,
-        "Y": 25
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 6,
-        "Y": 25
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 7,
-        "Y": 25
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 39,
-        "Y": 25
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 0,
-        "Y": 26
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 33,
-        "Y": 26
+        "Y": 21
       },
       "Type": 0
     },
     {
       "Position": {
         "X": 34,
-        "Y": 26
+        "Y": 21
       },
       "Type": 0
+    },
+    {
+      "Position": {
+        "X": 35,
+        "Y": 21
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 36,
+        "Y": 21
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 21
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 21
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
-        "Y": 26
+        "Y": 21
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
-        "Y": 27
+        "Y": 22
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 1,
-        "Y": 27
+        "Y": 22
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 2,
-        "Y": 27
+        "Y": 22
       },
-      "Type": 0
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 3,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 4,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 11,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 12,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 13,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 14,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 15,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 16,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 17,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 18,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 19,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 20,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 21,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 22,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 23,
+        "Y": 22
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 30,
-        "Y": 27
+        "Y": 22
       },
       "Type": 0
     },
     {
       "Position": {
         "X": 31,
-        "Y": 27
+        "Y": 22
       },
       "Type": 0
     },
     {
       "Position": {
         "X": 32,
-        "Y": 27
+        "Y": 22
       },
       "Type": 0
+    },
+    {
+      "Position": {
+        "X": 33,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 34,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 35,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 36,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 22
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 22
+      },
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
-        "Y": 27
+        "Y": 22
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 0,
-        "Y": 28
+        "Y": 23
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 1,
-        "Y": 28
+        "Y": 23
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 2,
-        "Y": 28
+        "Y": 23
       },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 39,
-        "Y": 28
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 0,
-        "Y": 29
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 1,
-        "Y": 29
-      },
-      "Type": 0
-    },
-    {
-      "Position": {
-        "X": 2,
-        "Y": 29
-      },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 3,
-        "Y": 29
+        "Y": 23
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 4,
-        "Y": 29
+        "Y": 23
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 5,
-        "Y": 29
+        "Y": 23
       },
       "Type": 0
     },
     {
       "Position": {
+        "X": 14,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 15,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 16,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 17,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 18,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 19,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 20,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 21,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 27,
+        "Y": 23
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 28,
+        "Y": 23
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 29,
+        "Y": 23
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 30,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 31,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 32,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 33,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 34,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 35,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 36,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 39,
+        "Y": 23
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 0,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 2,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 3,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 4,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 5,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
         "X": 6,
-        "Y": 29
+        "Y": 24
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 25,
+        "Y": 24
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 26,
+        "Y": 24
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 27,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 28,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 29,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 30,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 31,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 32,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 33,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 39,
+        "Y": 24
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 0,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 2,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 3,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 4,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 5,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 25,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 26,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 27,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 28,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 29,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 30,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 31,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 25
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 39,
+        "Y": 25
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 0,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 2,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 3,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 4,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 5,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 6,
+        "Y": 26
       },
       "Type": 0
     },
     {
       "Position": {
         "X": 7,
-        "Y": 29
+        "Y": 26
       },
       "Type": 0
     },
     {
       "Position": {
+        "X": 24,
+        "Y": 26
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 25,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 26,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 39,
+        "Y": 26
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 0,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 2,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 3,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 4,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 5,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 6,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 7,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
         "X": 8,
-        "Y": 29
+        "Y": 27
       },
       "Type": 0
     },
     {
       "Position": {
         "X": 9,
-        "Y": 29
+        "Y": 27
       },
       "Type": 0
     },
     {
       "Position": {
         "X": 10,
-        "Y": 29
+        "Y": 27
       },
       "Type": 0
     },
     {
       "Position": {
         "X": 11,
-        "Y": 29
+        "Y": 27
       },
       "Type": 0
+    },
+    {
+      "Position": {
+        "X": 12,
+        "Y": 27
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 35,
+        "Y": 27
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 36,
+        "Y": 27
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 39,
+        "Y": 27
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 0,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 2,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 3,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 4,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 5,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 6,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 7,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 8,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 9,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 10,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 11,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 16,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 17,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 18,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 19,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 20,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 21,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 22,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 23,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 24,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 25,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 26,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 27,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 28,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 29,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 30,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 31,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 32,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 33,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 34,
+        "Y": 28
+      },
+      "Type": 0
+    },
+    {
+      "Position": {
+        "X": 35,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 36,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 37,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 38,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 39,
+        "Y": 28
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 0,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 1,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 2,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 3,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 4,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 5,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 6,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 7,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 8,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 9,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 10,
+        "Y": 29
+      },
+      "Type": 2
+    },
+    {
+      "Position": {
+        "X": 11,
+        "Y": 29
+      },
+      "Type": 2
     },
     {
       "Position": {
@@ -979,168 +2680,168 @@
         "X": 16,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 17,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 18,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 19,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 20,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 21,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 22,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 23,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 24,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 25,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 26,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 27,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 28,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 29,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 30,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 31,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 32,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 33,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 34,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 35,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 36,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 37,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 38,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     },
     {
       "Position": {
         "X": 39,
         "Y": 29
       },
-      "Type": 0
+      "Type": 2
     }
   ],
   "Entities": [],

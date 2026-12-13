@@ -15,10 +15,10 @@ public static class SpawnSystem
 
     private static void SpawnMobs(World world, IMobFactory factory)
     {
-        world.Entities.Add(factory.CreateSkyMob(world.NextEntityId++, new Vector2(20, 10)));
+        // world.Entities.Add(factory.CreateSkyMob(world.NextEntityId++, new Vector2(20, 10)));
 
-        world.Entities.Add(factory.CreateGroundMob(world.NextEntityId++, new Vector2(24, 17)));
+        world.Entities.Add(factory.CreateGroundMob(world.NextEntityId++, new Vector2(24, 13)));
 
-        world.Entities.Add(factory.CreateUndergroundMob(world.NextEntityId++, new Vector2(20, 24)));
+        world.Entities.Add(factory.CreateUndergroundMob(world.NextEntityId++, new Vector2(24, 25)));
     }
 }
