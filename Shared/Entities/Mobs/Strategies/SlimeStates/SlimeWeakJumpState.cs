@@ -9,6 +9,6 @@ public class SlimeWeakJumpState : ISlimeState
 
     public static IBinarySerializable Deserialize(BinaryStreamHandler reader)
     {
-        return new SlimeIdleState();
+        return new SlimeWeakJumpState();
     }
 }

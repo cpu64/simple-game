@@ -12,6 +12,6 @@ public class SlimeWaitingState : ISlimeState
 
     public static IBinarySerializable Deserialize(BinaryStreamHandler reader)
     {
-        return new SlimeIdleState();
+        return new SlimeWaitingState();
     }
 }

@@ -35,6 +35,6 @@ public class SlimeWanderState : ISlimeState
 
     public static IBinarySerializable Deserialize(BinaryStreamHandler reader)
     {
-        return new SlimeIdleState();
+        return new SlimeWanderState();
     }
 }
