@@ -20,6 +20,7 @@ public class LocalServer
     private Dictionary<Guid, Vector2> currentRemotePlayerPosition = new Dictionary<Guid, Vector2>();
 
     private readonly object worldLock = new object();
+    private readonly WorldHistory _worldHistory = new();
 
     private readonly Guid playerId;
 
@@ -378,6 +379,39 @@ public class LocalServer
             }
 
             return entities;
+        }
+    }
+
+    public CommandResult SaveWorldState()
+    {
+        if (RemotePlay)
+        {
+            return CommandResult.Fail("Cannot save world state of a remotely hosted world.");
+        }
+
+        lock (worldLock)
+        {
+            _worldHistory.Save(world.CreateMemento());
+            return CommandResult.Ok($"World state saved ({_worldHistory.Count} saved).");
+        }
+    }
+
+    public CommandResult RestoreWorldState()
+    {
+        if (RemotePlay)
+        {
+            return CommandResult.Fail("Cannot restore world state of a remotely hosted world.");
+        }
+
+        lock (worldLock)
+        {
+            if (!_worldHistory.TryPop(out IWorldMemento? memento))
+                return CommandResult.Fail("No saved world state to restore.");
+
+            world.Restore(memento!);
+            currentWorld = world.Copy();
+            _lastKnownPlayerHealth = currentWorld.Entities.OfType<Player>().FirstOrDefault(p => p.UserId == playerId)?.Health;
+            return CommandResult.Ok($"World state restored ({_worldHistory.Count} remaining).");
         }
     }
 }

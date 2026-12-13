@@ -14,7 +14,12 @@ public abstract class CommandFactory
     {
         CommandHandler shared = new SetLogLevelCommandHandler();
 
-        shared.SetNext(new SetLogCategoryCommandHandler()).SetNext(new RemoveCommandHandler(mediator)).SetNext(new DumpEntitiesCommandHandler(mediator));
+        shared
+            .SetNext(new SetLogCategoryCommandHandler())
+            .SetNext(new RemoveCommandHandler(mediator))
+            .SetNext(new DumpEntitiesCommandHandler(mediator))
+            .SetNext(new SaveWorldCommandHandler(mediator))
+            .SetNext(new RestoreWorldCommandHandler(mediator));
 
         return shared;
     }

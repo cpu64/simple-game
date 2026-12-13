@@ -6,10 +6,46 @@ using System.Text.Json;
 
 public class World : IBinarySerializable
 {
+    private sealed class WorldMemento : IWorldMemento
+    {
+        public List<Block> Blocks { get; }
+        public List<Entity> Entities { get; }
+        public EntityId NextEntityId { get; }
+
+        public WorldMemento(List<Block> blocks, List<Entity> entities, EntityId nextEntityId)
+        {
+            Blocks = blocks;
+            Entities = entities;
+            NextEntityId = nextEntityId;
+        }
+    }
+
     public long Tick { get; set; }
     public List<Block> Blocks { get; set; }
     public List<Entity> Entities { get; }
     public EntityId NextEntityId { get; set; }
+
+    public IWorldMemento CreateMemento()
+    {
+        World snapshot = Copy();
+        return new WorldMemento(snapshot.Blocks, snapshot.Entities, snapshot.NextEntityId);
+    }
+
+    public void Restore(IWorldMemento memento)
+    {
+        if (memento is not WorldMemento snapshot)
+            throw new ArgumentException("Invalid world memento.", nameof(memento));
+
+        Blocks = new List<Block>(snapshot.Blocks);
+        Entities.Clear();
+
+        foreach (Entity entity in snapshot.Entities)
+        {
+            Entities.Add(entity.Copy());
+        }
+
+        NextEntityId = snapshot.NextEntityId;
+    }
 
     public IEnumerable<T> Get<T>()
         where T : Entity => Entities.OfType<T>();

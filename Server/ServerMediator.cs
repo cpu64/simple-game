@@ -40,4 +40,14 @@ public sealed class ServerMediator : IGameMediator
     public void NotifyPlayerDamaged(int health, int maxHealth) { }
 
     public void Stop() => _server.Stop();
+
+    public CommandResult SaveWorldState()
+    {
+        return _server.SaveWorldState();
+    }
+
+    public CommandResult RestoreWorldState()
+    {
+        return _server.RestoreWorldState();
+    }
 }
