@@ -80,4 +80,24 @@ public sealed class ClientMediator : IGameMediator
     }
 
     public void Stop() => _localServer.Stop();
+
+    public CommandResult SaveWorldState()
+    {
+        if (_localServer.RemotePlay)
+        {
+            return CommandResult.Fail("Saving world state is not supported when connected to a remote server.");
+        }
+
+        return _localServer.SaveWorldState();
+    }
+
+    public CommandResult RestoreWorldState()
+    {
+        if (_localServer.RemotePlay)
+        {
+            return CommandResult.Fail("Restoring world state is not supported when connected to a remote server.");
+        }
+
+        return _localServer.RestoreWorldState();
+    }
 }

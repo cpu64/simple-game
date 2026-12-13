@@ -12,6 +12,7 @@ public class RemoteServer
     private readonly CommandQueue commandQueue;
 
     private readonly object worldLock = new object();
+    private readonly WorldHistory _worldHistory = new();
 
     private readonly object clientsLock = new object();
 
@@ -308,6 +309,27 @@ public class RemoteServer
             }
 
             return entities;
+        }
+    }
+
+    public CommandResult SaveWorldState()
+    {
+        lock (worldLock)
+        {
+            _worldHistory.Save(world.CreateMemento());
+            return CommandResult.Ok($"World state saved ({_worldHistory.Count} saved).");
+        }
+    }
+
+    public CommandResult RestoreWorldState()
+    {
+        lock (worldLock)
+        {
+            if (!_worldHistory.TryPop(out IWorldMemento? memento))
+                return CommandResult.Fail("No saved world state to restore.");
+
+            world.Restore(memento!);
+            return CommandResult.Ok($"World state restored ({_worldHistory.Count} remaining).");
         }
     }
 }

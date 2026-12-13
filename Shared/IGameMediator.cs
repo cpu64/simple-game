@@ -24,4 +24,8 @@ public interface IGameMediator
     void NotifyPlayerDamaged(int health, int maxHealth);
 
     void Stop();
+
+    CommandResult SaveWorldState();
+
+    CommandResult RestoreWorldState();
 }
