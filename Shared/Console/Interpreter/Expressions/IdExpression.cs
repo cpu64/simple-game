@@ -1,4 +1,4 @@
-public sealed class IdExpression : IExpression
+public sealed class IdExpression : Expression
 {
     private readonly EntityId _id;
 
@@ -7,8 +7,18 @@ public sealed class IdExpression : IExpression
         _id = id;
     }
 
-    public EntityFilter Interpret()
+    public override EntityFilter Interpret()
     {
         return EntityFilter.ById(_id);
+    }
+
+    public override string ToString()
+    {
+        return $"id = {_id}";
+    }
+
+    public override IEnumerable<Expression> GetChildren()
+    {
+        yield break;
     }
 }

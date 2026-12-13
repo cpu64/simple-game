@@ -13,7 +13,16 @@ public static class EntityFilterInterpreter
 
         Parser parser = new Parser(tokens);
 
-        IExpression expression = parser.Parse();
+        Expression expression = parser.Parse();
+
+        Logger.Instance.Trace($"Parsed expression: {expression}").Write();
+
+        Logger.Instance.Trace("Expression tree traversal:").Write();
+
+        foreach (Expression node in expression)
+        {
+            Logger.Instance.Trace(node.GetType().Name + ": " + node).Write();
+        }
 
         return expression.Interpret();
     }

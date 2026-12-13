@@ -14,42 +14,42 @@ public sealed class Parser
         _position = 0;
     }
 
-    public IExpression Parse()
+    public Expression Parse()
     {
-        IExpression expression = ParseOr();
+        Expression expression = ParseOr();
 
         Expect(TokenType.EndOfInput);
 
         return expression;
     }
 
-    private IExpression ParseOr()
+    private Expression ParseOr()
     {
-        IExpression left = ParseAnd();
+        Expression left = ParseAnd();
 
         while (Match(TokenType.Or))
         {
-            IExpression right = ParseAnd();
+            Expression right = ParseAnd();
             left = new OrExpression(left, right);
         }
 
         return left;
     }
 
-    private IExpression ParseAnd()
+    private Expression ParseAnd()
     {
-        IExpression left = ParseUnary();
+        Expression left = ParseUnary();
 
         while (Match(TokenType.And))
         {
-            IExpression right = ParseUnary();
+            Expression right = ParseUnary();
             left = new AndExpression(left, right);
         }
 
         return left;
     }
 
-    private IExpression ParseUnary()
+    private Expression ParseUnary()
     {
         if (Match(TokenType.Not))
         {
@@ -59,11 +59,11 @@ public sealed class Parser
         return ParsePrimary();
     }
 
-    private IExpression ParsePrimary()
+    private Expression ParsePrimary()
     {
         if (Match(TokenType.LeftParenthesis))
         {
-            IExpression expression = ParseOr();
+            Expression expression = ParseOr();
 
             Expect(TokenType.RightParenthesis);
 
@@ -73,7 +73,7 @@ public sealed class Parser
         return ParseCondition();
     }
 
-    private IExpression ParseCondition()
+    private Expression ParseCondition()
     {
         Token property = Expect(TokenType.Identifier);
         Expect(TokenType.Equals);
