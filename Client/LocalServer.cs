@@ -33,8 +33,12 @@ public class LocalServer
 
     private Thread simulationThread;
     private volatile bool running;
+    private IGameMediator? _mediator;
+    private int? _lastKnownPlayerHealth;
 
     public bool RemotePlay => remoteServer != null;
+
+    public void SetMediator(IGameMediator mediator) => _mediator = mediator;
 
     public LocalServer(SharedInputState input, RenderWorldUpdater renderWorldUpdater, Guid playerId, string worldPath)
     {
@@ -162,6 +166,9 @@ public class LocalServer
 
     private void Tick()
     {
+        int? damagedHealth = null;
+        int damagedMaxHealth = 0;
+
         lock (worldLock)
         {
             if (remoteServer != null)
@@ -189,7 +196,24 @@ public class LocalServer
 
             currentWorld = world.Copy();
 
+            Player? localPlayer = currentWorld.Entities.OfType<Player>().FirstOrDefault(p => p.UserId == playerId);
+            if (localPlayer != null)
+            {
+                if (_lastKnownPlayerHealth.HasValue && localPlayer.Health < _lastKnownPlayerHealth.Value)
+                {
+                    damagedHealth = localPlayer.Health;
+                    damagedMaxHealth = localPlayer.MaxHealth;
+                }
+
+                _lastKnownPlayerHealth = localPlayer.Health;
+            }
+
             renderWorldUpdater.UpdateData(oldWorld, currentWorld, previousRemotePlayerPosition, currentRemotePlayerPosition);
+        }
+
+        if (damagedHealth.HasValue)
+        {
+            _mediator?.NotifyPlayerDamaged(damagedHealth.Value, damagedMaxHealth);
         }
     }
 

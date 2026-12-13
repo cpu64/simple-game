@@ -4,11 +4,17 @@ using System;
 using global::Client.UI.Rendering;
 using Raylib_cs;
 
-public abstract class Widget // Component
+public abstract class Widget : IHudTarget // Component
 {
+    private volatile bool _isVisible = true;
+
     public Rectangle Bounds { get; set; }
     public IRenderer Renderer { get; private set; }
-    public bool IsVisible { get; set; } = true;
+    public bool IsVisible
+    {
+        get => _isVisible;
+        set => _isVisible = value;
+    }
 
     protected Widget(Rectangle bounds, IRenderer renderer)
     {
