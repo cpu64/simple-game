@@ -94,9 +94,18 @@ public static class GameWindow
                     bool isDay = (world.Tick % GameConstants.FullDayNightCycleTicks) < GameConstants.DayNightDurationTicks;
                     Raylib.ClearBackground(isDay ? new Color(45, 55, 70, 255) : new Color(15, 15, 25, 255));
 
-                    RenderBlocks(world, sprites);
+                    long memory = GC.GetTotalMemory(false);
+                    Logger.Instance.Warning($"Memory1 usage: {memory / 1024.0 / 1024.0:F2} MB", LogCategory.Rendering).Write();
+                    using (Logger.Instance.Warning("Sprite Drawing", LogCategory.Rendering).Time())
+                    {
+                        RenderBlocks(world, sprites);
+                        memory = GC.GetTotalMemory(false);
+                        Logger.Instance.Warning($"Memory2 usage: {memory / 1024.0 / 1024.0:F2} MB", LogCategory.Rendering).Write();
+                        RenderEntities(world, sprites);
+                    }
 
-                    RenderEntities(world, sprites);
+                    memory = GC.GetTotalMemory(false);
+                    Logger.Instance.Warning($"Memory3 usage: {memory / 1024.0 / 1024.0:F2} MB", LogCategory.Rendering).Write();
 
                     float alphaStep = 1.0f / (GameConstants.TargetFrameRate / GameConstants.SimulationTickRate);
                     world.Alpha += alphaStep;

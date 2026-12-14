@@ -6,19 +6,29 @@ public static class SpawnSystem
     {
         long cycleTick = world.Tick % GameConstants.FullDayNightCycleTicks;
 
-        if (cycleTick == 0)
-            SpawnMobs(world, new PassiveMobFactory());
-
-        if (cycleTick == GameConstants.DayNightDurationTicks)
-            SpawnMobs(world, new HostileMobFactory());
+        if (world.Tick == 10)
+            SpawnBenchmarkEntities(world);
     }
 
-    private static void SpawnMobs(World world, IMobFactory factory)
+    private static void SpawnBenchmarkEntities(World world)
     {
-        // world.Entities.Add(factory.CreateSkyMob(world.NextEntityId++, new Vector2(20, 10)));
+        const int totalEntities = 1000;
 
-        world.Entities.Add(factory.CreateGroundMob(world.NextEntityId++, new Vector2(24, 13)));
+        IMobFactory passiveFactory = new PassiveMobFactory();
+        IMobFactory hostileFactory = new HostileMobFactory();
 
-        world.Entities.Add(factory.CreateUndergroundMob(world.NextEntityId++, new Vector2(24, 25)));
+        for (int i = 0; i < totalEntities; i++)
+        {
+            Vector2 position = new Vector2(10 + (i % 40) * 2, 10 + (i / 40) * 2);
+
+            Mob mob = (i % 3) switch
+            {
+                0 => passiveFactory.CreateGroundMob(world.NextEntityId++, position),
+                1 => passiveFactory.CreateUndergroundMob(world.NextEntityId++, position),
+                _ => hostileFactory.CreateSkyMob(world.NextEntityId++, position),
+            };
+
+            world.Entities.Add(mob);
+        }
     }
 }

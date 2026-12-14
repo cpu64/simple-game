@@ -31,10 +31,10 @@ public class SpriteFlyweight : IDisposable
         if (textures.TryGetValue(asset, out ITexture? proxy))
             return proxy;
 
-        proxy = new TextureProxy(loader, asset, placeholder);
-        // proxy = new RealTexture(asset, AssetRegistry.GetPath(asset));
+        // proxy = new TextureProxy(loader, asset, placeholder);
+        proxy = new RealTexture(asset, AssetRegistry.GetPath(asset));
 
-        textures.Add(asset, proxy);
+        // textures.Add(asset, proxy);
 
         return proxy;
     }
