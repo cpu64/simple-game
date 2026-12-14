@@ -1,7 +1,10 @@
 using System;
+using System.IO;
 
 public enum AssetId
 {
+    Placeholder,
+
     Player,
 
     Bat,
@@ -21,17 +24,19 @@ public static class AssetRegistry
     {
         return asset switch
         {
-            AssetId.Player => "Assets/player.png",
+            AssetId.Placeholder => Path.Combine("Assets", "placeholder.png"),
 
-            AssetId.Bat => "Assets/bat.png",
-            AssetId.Cow => "Assets/cow.png",
-            AssetId.Eagle => "Assets/placeholder.png",
-            AssetId.Harpy => "Assets/placeholder.png",
-            AssetId.Slime => "Assets/slime.png",
-            AssetId.Spider => "Assets/spider.png",
+            AssetId.Player => Path.Combine("Assets", "player.png"),
 
-            AssetId.Grass => "Assets/grass.png",
-            AssetId.Stone => "Assets/stone.png",
+            AssetId.Bat => Path.Combine("Assets", "bat.png"),
+            AssetId.Cow => Path.Combine("Assets", "cow.png"),
+            AssetId.Eagle => Path.Combine("Assets", "placeholder.png"),
+            AssetId.Harpy => Path.Combine("Assets", "placeholder.png"),
+            AssetId.Slime => Path.Combine("Assets", "slime.png"),
+            AssetId.Spider => Path.Combine("Assets", "spider.png"),
+
+            AssetId.Grass => Path.Combine("Assets", "grass.png"),
+            AssetId.Stone => Path.Combine("Assets", "stone.png"),
 
             _ => throw new ArgumentOutOfRangeException(nameof(asset)),
         };

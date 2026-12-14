@@ -15,7 +15,7 @@ public class SpriteFlyweight : IDisposable
     {
         loader = new TextureLoader();
 
-        placeholder = Raylib.LoadTexture("Assets/placeholder.png");
+        placeholder = Raylib.LoadTexture(AssetRegistry.GetPath(AssetId.Placeholder));
 
         if (!Raylib.IsTextureValid(placeholder))
         {
